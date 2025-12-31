@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> <title>Respectfully, For MOHTARMA</title> <style> :root { --bg-color: #0a0a0c; --accent-gold: #c5a059; --soft-white: #e0e0e0; --muted-gray: #7a7a7a; --border-color: #1f1f23; }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        color: var(--soft-white);
+        font-family: 'Georgia', serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    .fade-in {
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+    }
+
+    .visible {
+        opacity: 1;
+    }
+
+    /* --- Sections --- */
+    section {
+        min-height: 100vh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+    #decoy-page {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        background: var(--bg-color);
+        transition: transform 1s ease-in-out;
+    }
+
+    .hidden-site {
+        display: none;
+    }
+
+    /* --- Components --- */
+    .btn {
+        background: transparent;
+        border: 1px solid var(--accent-gold);
+        color: var(--accent-gold);
+        padding: 12px 30px;
+        font-size: 0.9rem;
+        letter-spacing: 2px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: all 0.4s ease;
+        text-transform: uppercase;
+    }
+
+    .btn:hover {
+        background: rgba(197, 160, 89, 0.1);
+        box-shadow: 0 0 15px rgba(197, 160, 89, 0.2);
+    }
+
+    h1, h2 {
+        font-weight: 300;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+        color: var(--accent-gold);
+    }
+
+    p {
+        max-width: 600px;
+        margin: 0 auto 15px;
+        font-style: italic;
+        color: var(--muted-gray);
+    }
+
+    /* --- Sparkles --- */
+    .sparkle {
+        position: fixed;
+        width: 2px;
+        height: 2px;
+        background: var(--accent-gold);
+        border-radius: 50%;
+        pointer-events: none;
+        animation: sparkle-anim 3s infinite;
+        opacity: 0;
+    }
+
+    @keyframes sparkle-anim {
+        0% { transform: translateY(0); opacity: 0; }
+        50% { opacity: 0.6; }
+        100% { transform: translateY(-100px); opacity: 0; }
+    }
+
+    /* --- Countdown --- */
+    #countdown-timer {
+        display: flex;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .time-unit {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .time-val {
+        font-size: 1.8rem;
+        color: var(--soft-white);
+    }
+
+    .time-label {
+        font-size: 0.7rem;
+        color: var(--accent-gold);
+        text-transform: uppercase;
+    }
+
+    /* --- Letter & Lock --- */
+    .letter-content {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 40px 25px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        max-width: 700px;
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    #pass-input {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--muted-gray);
+        color: var(--soft-white);
+        padding: 10px;
+        text-align: center;
+        font-size: 1rem;
+        outline: none;
+        width: 200px;
+        margin-bottom: 20px;
+        letter-spacing: 4px;
+    }
+
+    #secret-message {
+        display: none;
+        white-space: pre-wrap;
+        line-height: 1.8;
+        font-family: 'serif';
+        font-size: 1rem;
+        color: var(--soft-white);
+        margin-top: 30px;
+        text-align: left;
+        border-top: 1px solid var(--border-color);
+        padding-top: 30px;
+    }
+
+    /* --- Audio Toggle --- */
+    #audio-controls {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 999;
+    }
+
+    .icon-btn {
+        background: rgba(0,0,0,0.5);
+        border: 1px solid var(--border-color);
+        color: var(--accent-gold);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    footer {
+        padding: 40px 20px;
+        text-align: center;
+        font-size: 0.8rem;
+        color: var(--muted-gray);
+        border-top: 1px solid var(--border-color);
+    }
+
+    /* Mobile specific adjustments */
+    @media (max-width: 600px) {
+        .time-val { font-size: 1.4rem; }
+        .letter-content { padding: 30px 20px; }
+        h1 { font-size: 1.5rem; }
+    }
+</style>
+</head> <body>
+
+<section id="decoy-page">
+    <div class="fade-in" id="decoy-text">
+        <p style="color: var(--accent-gold);">This page is private.</p>
+        <p>Some feelings are meant to be respected.</p>
+        <button class="btn" onclick="showSite()">Continue</button>
+    </div>
+</section>
+
+<div id="main-site" class="hidden-site">
+    
+    <section id="hero">
+        <div class="fade-in">
+            <h1>For MOHTARMA</h1>
+            <p>A quiet New Year surprise</p>
+            <button class="btn" onclick="scrollToSection('countdown')">Enter</button>
+        </div>
+    </section>
+
+    <section id="countdown">
+        <div class="fade-in">
+            <h2>A new year begins in…</h2>
+            <div id="countdown-timer">
+                <div class="time-unit"><span class="time-val" id="days">00</span><span class="time-label">Days</span></div>
+                <div class="time-unit"><span class="time-val" id="hours">00</span><span class="time-label">Hrs</span></div>
+                <div class="time-unit"><span class="time-val" id="mins">00</span><span class="time-label">Min</span></div>
+                <div class="time-unit"><span class="time-val" id="secs">00</span><span class="time-label">Sec</span></div>
+            </div>
+            <button class="btn" style="margin-top: 50px;" onclick="scrollToSection('letter')">Next</button>
+        </div>
+    </section>
+
+    <section id="letter">
+        <div class="fade-in">
+            <h2>A Few Words, Without Noise</h2>
+            <div class="letter-content">
+                <p style="color: var(--soft-white); font-style: normal; margin-bottom: 25px;">
+                    Wishing you, MOHTARMA:
+                </p>
+                <ul style="list-style: none; color: var(--muted-gray); font-style: italic;">
+                    <li style="margin-bottom: 10px;">— Peace that settles deep within.</li>
+                    <li style="margin-bottom: 10px;">— Light that guides you through the quietest nights.</li>
+                    <li style="margin-bottom: 10px;">— Emotional safety in every step you take.</li>
+                    <li style="margin-bottom: 10px;">— Happiness that asks for nothing in return.</li>
+                </ul>
+            </div>
+            <button class="btn" style="margin-top: 40px;" onclick="scrollToSection('secret')">Read More</button>
+        </div>
+    </section>
+
+    <section id="secret">
+        <div class="fade-in">
+            <h2>Private Message</h2>
+            <p id="lock-hint">Aas-paas ki khamoshi ka ehsaas... Enter passphrase.</p>
+            <input type="password" id="pass-input" placeholder="••••••••">
+            <br>
+            <button class="btn" onclick="checkPass()">Unlock</button>
+            <p id="error-msg" style="margin-top: 15px; font-size: 0.8rem; display: none;"></p>
+
+            <div id="secret-message" class="letter-content">
+Hello MOHTARMA, kya haal hai?? Umeed karta hoon ke yeh paighaam aap tak khairiyat ke saath pohanche. Yeh lafz main kisi shikwa ya shor ke liye nahi likh raha—sirf is liye ke kuch baatein hain jo khamoshi mein bhi zinda rehti hain, aur un ka kaha jaana zaroori hota hai.
+
+Sab se pehle, dil se aap ko Naya Saal Mubarak ho. Allah kare yeh saal aap ke liye roshni ban kar aaye—aisi roshni jo sirf raaste na dikhaye, balkay dil ko bhi sukoon de. Aap ke din itminaan se bhare hon, aap ki raatain be-khauf hon, aur aap ka dil kabhi apni qeemat par shakk na kare. Aap jahan bhi rahain, jaisi bhi rahain—khush rahain. Yeh meri sab se khaamosh, magar sab se gehri dua hai.
+
+Ek baat main bohat ehtiyaat se kehna chahta hoon—kyun ke yeh baat mere liye sirf ehsaas nahi, haqeeqat hai. Aap meri zindagi mein bohat ahmiyat rakhti hain. Lafzon mein naapna mushkil hai ke aap ka wujood mere liye kya tha aur kya hai. Agar mujh se koi ghalti hui, toh woh sirf itni thi ke main aap ko samajh nahi paaya. Jab aap ne “jao” kaha, main yeh nahi samajh saka ke aap mujhe khona nahi chahti thin, balkay mujhe samajhna chahti thin. Jab aap ne mere baare mein reposts kiye, main un ki zubaan nahi parh saka. Main yeh samajhne mein dair kar gaya ke aap kehna kya chahti hain—aur shayad meri sab se bari ghalti yahi thi. Meri mohabbat mein kami kabhi nahi thi, bas samajh mein dair ho gayi.
+
+MOHTARMA, agar sach kahoon toh yeh sab kuch sirf ghalat fehmiyon ka silsila tha—meri aur aap ki. Kuch na-samjhi hui baatein, kuch adhoori samajh, aur beech mein khamoshi… jis ne shayad ek mumkin mustaqbil ko bhi nuqsaan pohancha diya. Aaj bhi main is uljhan mein hoon ke jo posts, jo stories, jo reposts aap ne pehle kiye—kya woh mere liye thay? Kya aap ne kabhi mujh se mohabbat ki? Aur jo alfaaz aaj bhi aap likh rahi hain—kya woh bhi meri taraf hi hain? Shayad main ghalat era tha, shayad meri samajh hi adhoori thi. Sab kuch confusion aur misunderstanding ki nazar ho gaya. Kabhi kabhi dil yeh umeed karta hai ke shayad kisi din hum baith kar har ghalat fehmi saaf kar sakein, aur jaan sakein ke asal mein yeh sirf ek ghalat samajh thi—koi buri niyat nahi. Main ne New Year par aap ko text karne ka socha tha, lekin jab mujhe mehsoos hua ke baatein aur bigar rahi hain, toh main ne pehle hi likh diya. Pichlay haftay bhi likha tha—magar shayad aap tak pohanch hi nahi saka. Aaj New Year par likh raha hoon, is liye agar kaha jaye ke main ne pehle hi aap ko yaad kiya tha… toh yeh baat ghalat nahi hogi.
+
+Main ne aap ko us waqt text is liye nahi kiya kyun ke mujhe darr tha. Darr is baat ka ke meri maujoodgi kahin aap ke liye bojh na ban jaye. Mujhe mehsoos hone laga tha ke meri mohabbat, jo mere liye ibadat jaisi thi, kahin aap ke liye pressure na ho. Jab aap ne kaha ke intezar na karoon, main ne us baat ko zid nahi, qanoon samjha—aap ki azadi ka, aap ke faislay ka. Peeche hatna meri kamzori nahi thi, balkay aap ki boundaries ka ehtaraam tha.
+
+Sach yeh hai ke main khud bhi uljhan mein tha. Aap ke alfaaz, aap ki reposts—main yeh tay nahi kar paaya ke woh mere liye the ya meri khamoshi ke khilaaf. Main bas yeh nahi chahta tha ke meri ghalat samajh aap ke dil par koi bojh ban jaye. Aur jab mujhe yeh ehsaas hua ke aap ka khauf yeh hai ke “meri NO ko value nahi kiya jaata”, toh woh baat mere andar tak utar gayi. Isi khauf ne mujhe chup rehna sikhaya—na is liye ke main la-parwah tha, balkay is liye ke main hadd se zyada parwah karta tha.
+
+Sach yeh bhi hai ke New Year ke liye main ne aap ke liye ek chhota sa surprise socha tha. Koi daawa nahi, koi wada nahi—bas ek ehsaas, ek naya aghaaz. Khuda gawah hai, meri niyat kabhi yeh nahi rahi ke meri wajah se aap mardon se, ya mohabbat se, bad-gumaan hon. Main ne hamesha koshish ki ke main un logon mein shamil na hoon jo dil tod kar bhi be-qasoor reh jaate hain. Aaj agar aap mujhe usi saf mein dekhti hain, toh is se zyada takleef aur kuch nahi.
+
+Aaj jab naya saal qareeb hai, main yeh lafz likh raha hoon—shor ke baghair. Main ne socha tha ke naya saal aap ko surprise ke saath wish karoon ga, magar waqt ne ijazat nahi di. Is liye pehle likha—sirf itna kehne ke liye ke main bura insaan nahi hoon. Jo kuch hua, woh meri niyat ki kami nahi thi, balkay meri khamoshi ka ghalat matlab tha.
+
+Shayad aap aaj bhi mujhe ghalat samajhti hain. Shayad isi liye main abhi bhi blocked hoon. Main is faislay ka bhi ehtaraam karta hoon. Bas itna kehna chahta hoon ke agar main waqai ghalat hota, toh mujhe yeh zimmedari mehsoos hi na hoti. Yeh paighaam sirf is liye hai ke meri khamoshi ko meri be-parwahi na samjha jaye.
+
+Aakhri baat sirf itni hai: New Year Mubarak ho, MOHTARMA. Agar meri zindagi mein aap ka saath likha nahi tha, toh bhi meri duaon mein aap hamesha rahain gi. Main hamesha aap ki izzat karta rahoon ga—chaahe aap meri zindagi ka hissa hon, ya sirf meri dua ka.
+
+— Alven </div> </div> </section>
+
+    <footer>
+        <p>Some feelings are meant to be respected, not demanded.</p>
+    </footer>
+</div>
+
+<div id="audio-controls">
+    <button class="icon-btn" id="audio-toggle" onclick="toggleAudio()">♫</button>
+</div>
+<audio id="bg-music" loop>
+    <source src="[https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3](https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3)" type="audio/mpeg">
+</audio>
+
+<script>
+    // Initialize Fade-ins
+    window.addEventListener('load', () => {
+        document.getElementById('decoy-text').classList.add('visible');
+        createSparkles();
+    });
+
+    function showSite() {
+        document.getElementById('decoy-page').style.transform = 'translateY(-100%)';
+        document.getElementById('main-site').style.display = 'block';
+        setTimeout(() => {
+            document.querySelector('#hero .fade-in').classList.add('visible');
+            // Trigger audio on first interaction
+            const audio = document.getElementById('bg-music');
+            audio.play().catch(e => console.log("Audio requires manual start"));
+        }, 500);
+    }
+
+    function scrollToSection(id) {
+        const section = document.getElementById(id);
+        section.scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+            section.querySelector('.fade-in').classList.add('visible');
+        }, 300);
+    }
+
+    // New Year Countdown
+    function updateCountdown() {
+        const now = new Date();
+        const nextYear = now.getFullYear() + 1;
+        const newYearDate = new Date(`January 1, ${nextYear} 00:00:00`).getTime();
+        const distance = newYearDate - now.getTime();
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = d.toString().padStart(2, '0');
+        document.getElementById('hours').innerText = h.toString().padStart(2, '0');
+        document.getElementById('mins').innerText = m.toString().padStart(2, '0');
+        document.getElementById('secs').innerText = s.toString().padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Passphrase Logic
+    function checkPass() {
+        const input = document.getElementById('pass-input').value.toUpperCase();
+        const secret = document.getElementById('secret-message');
+        const error = document.getElementById('error-msg');
+        
+        if (input === 'RESPECT') {
+            secret.style.display = 'block';
+            error.style.display = 'none';
+            document.getElementById('lock-hint').style.display = 'none';
+            document.getElementById('pass-input').style.display = 'none';
+            document.querySelector('#secret .btn').style.display = 'none';
+            secret.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            error.innerText = "Some things are meant to stay protected.";
+            error.style.display = 'block';
+            error.style.color = '#7a7a7a';
+        }
+    }
+
+    // Background Sparkles
+    function createSparkles() {
+        for (let i = 0; i < 30; i++) {
+            let s = document.createElement('div');
+            s.className = 'sparkle';
+            s.style.left = Math.random() * 100 + 'vw';
+            s.style.top = Math.random() * 100 + 'vh';
+            s.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(s);
+        }
+    }
+
+    // Audio Toggle
+    function toggleAudio() {
+        const audio = document.getElementById('bg-music');
+        const btn = document.getElementById('audio-toggle');
+        if (audio.paused) {
+            audio.play();
+            btn.style.opacity = '1';
+        } else {
+            audio.pause();
+            btn.style.opacity = '0.5';
+        }
+    }
+
+    // Scroll Fade Effect
+    window.addEventListener('scroll', () => {
+        const fades = document.querySelectorAll('.fade-in');
+        fades.forEach(f => {
+            const rect = f.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.8) {
+                f.classList.add('visible');
+            }
+        });
+    });
+</script>
+</body> </html>
